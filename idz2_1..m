@@ -9,6 +9,8 @@ b = [7; 24; 19; 19; 23];
 n = rows(A);
 M = [A, b];
 
+operations = 0;
+
 %% ===== Метод Жордана-Гаусса =====
 
 for col = 1:n
@@ -32,8 +34,13 @@ for col = 1:n
   % делим на ведущий элемент
   M(col, :) = M(col, :) / M(col, col);
 
+  % =============================================================
+  operations = operations + (n + 1);
+
   % обнуляем столбец во всех остальных строках
   for r = [1:col-1, col+1:n]
+    % =============================================================
+    operations = operations + 2 * (n + 1);
     M(r, :) -= M(r, col) * M(col, :);
   endfor
 endfor
@@ -49,3 +56,6 @@ x_ref = A \ b
 
 disp("Невязка:")
 err = norm(A*x - b, inf)
+
+disp("\nOperations!!!:")
+operations
